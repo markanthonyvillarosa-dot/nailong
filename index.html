@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valentine</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1 id="title" class="title">Will you be my Valentine?</h1>
+      <p id="subtitle" class="subtitle">Please say yes.</p>
+
+      <div id="actions" class="actions" role="group" aria-label="Valentine choices">
+        <button id="yesBtn" class="btn btn-yes" type="button">Yes</button>
+        <button id="noBtn" class="btn btn-no" type="button">No</button>
+      </div>
+
+      <div class="centerpiece" aria-label="Nailong">
+        <div class="nailong-frame" aria-hidden="true">
+          <video
+            id="nailongVideo"
+            class="nailong-media"
+            hidden
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          ></video>
+          <img id="nailongImg" class="nailong-img" alt="" hidden decoding="async" loading="eager" />
+          <div id="nailongFallback" class="nailong-fallback" role="img" aria-label="Nailong (text)">
+          </div>
+        </div>
+      </div>
+
+      <div id="result" class="result" hidden>
+        <p id="resultText" class="result-text"></p>
+        <button id="againBtn" class="btn btn-back" type="button">Back</button>
+      </div>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

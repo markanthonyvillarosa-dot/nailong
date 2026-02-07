@@ -1,0 +1,173 @@
+:root {
+  --bg: #f6cfd3;
+  --text: #b44a57;
+  --muted: rgba(180, 74, 87, 0.75);
+
+  --yes: #35b45a;
+  --yes-hover: #2ea14f;
+  --no: #e34b40;
+  --no-hover: #cf4238;
+
+  --btn-text: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+}
+
+body {
+  background: var(--bg);
+}
+
+.page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 56px 18px 28px;
+  gap: 10px;
+}
+
+.title {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(26px, 4.6vw, 40px);
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+  min-height: calc(1.35em * 1.4);
+}
+
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  appearance: none;
+  border: 0;
+  color: var(--btn-text);
+  padding: 9px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  min-width: 84px;
+  transition: transform 120ms ease, background 120ms ease;
+  transform-origin: center;
+}
+
+.btn:active { transform: scale(0.98); }
+
+.btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 3px;
+}
+
+.btn-yes { background: var(--yes); }
+.btn-yes:hover { background: var(--yes-hover); }
+
+.btn-no { background: var(--no); }
+.btn-no:hover { background: var(--no-hover); }
+
+.btn-back {
+  background: rgba(255, 255, 255, 0.55);
+  color: rgba(180, 74, 87, 0.95);
+}
+
+.centerpiece {
+  display: grid;
+  place-items: center;
+  margin-top: 10px;
+}
+
+.nailong-frame {
+  width: min(380px, 82vw);
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+}
+
+.nailong-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  transform: translateZ(0);
+  animation: nailongWiggle 1.1s ease-in-out infinite;
+}
+
+.nailong-media {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  transform: translateZ(0);
+  animation: nailongWiggle 1.1s ease-in-out infinite;
+}
+
+.nailong-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.nailong-text {
+  letter-spacing: 0.18em;
+  font-weight: 800;
+  font-size: clamp(18px, 4vw, 26px);
+  opacity: 0.95;
+}
+
+@keyframes nailongWiggle {
+  0%   { transform: translateX(0) scale(1, 1) translateZ(0); }
+  14%  { transform: translateX(-6px) scale(1.03, 0.97) translateZ(0); }
+  28%  { transform: translateX(6px) scale(1.03, 0.97) translateZ(0); }
+  42%  { transform: translateX(-4px) scale(1.02, 0.98) translateZ(0); }
+  56%  { transform: translateX(4px) scale(1.02, 0.98) translateZ(0); }
+  70%  { transform: translateX(0) scale(1, 1) translateZ(0); }
+  100% { transform: translateX(0) scale(1, 1) translateZ(0); }
+}
+
+.result {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.result-text {
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nailong-img,
+  .nailong-media { animation: none; }
+}
+
+.footer {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 12px;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
